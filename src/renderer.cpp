@@ -30,7 +30,7 @@ namespace hydra {
             " - " +
             std::to_string(total_rows) +
             " rows " +
-            "(file: " +
+            "(" +
             formatted_size +
             " " +
             std::string(unit) +
