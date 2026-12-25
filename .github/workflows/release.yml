@@ -18,19 +18,19 @@ jobs:
         include:
           - os: windows-latest
             platform: windows
-            build_path: build/src/Release/hydra.exe
+            build_path: build/Release/hydra.exe
             binary_name: hydra.exe
             archive_name: hydra-windows.zip
 
           - os: ubuntu-latest
             platform: linux
-            build_path: build/src/hydra
+            build_path: build/hydra
             binary_name: hydra
             archive_name: hydra-linux.tar.gz
 
           - os: macos-latest
             platform: macos
-            build_path: build/src/hydra
+            build_path: build/hydra
             binary_name: hydra
             archive_name: hydra-macos.tar.gz
 
