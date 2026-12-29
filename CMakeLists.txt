@@ -22,17 +22,26 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-file(GLOB_RECURSE CORE_SOURCES "src/*.cpp")
-file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
-list(REMOVE_ITEM CORE_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+function(hydra_enable_warnings target)
+    target_compile_options(${target} PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall;-Wextra>
+        $<$<CXX_COMPILER_ID:MSVC>:/W4>)
+endfunction()
 
-add_library(hydra_core ${CORE_SOURCES})
-target_include_directories(hydra_core PUBLIC include)
-target_link_libraries(hydra_core PRIVATE ftxui::ftxui)
+add_subdirectory(modules/core)
+
+file(GLOB_RECURSE LEGACY_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
+list(REMOVE_ITEM LEGACY_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+
+add_library(hydra_legacy ${LEGACY_SOURCES})
+target_include_directories(hydra_legacy PUBLIC include)
+target_link_libraries(hydra_legacy PUBLIC hydra_core PRIVATE ftxui::ftxui)
+hydra_enable_warnings(hydra_legacy)
 
 add_executable(hydra src/main.cpp)
-target_link_libraries(hydra PRIVATE hydra_core)
+target_link_libraries(hydra PRIVATE hydra_legacy)
 
 add_executable(hydra_tests ${TEST_SOURCES})
-target_link_libraries(hydra_tests PRIVATE hydra_core GTest::gtest_main)
+target_link_libraries(hydra_tests PRIVATE hydra_legacy GTest::gtest_main)
 gtest_discover_tests(hydra_tests)

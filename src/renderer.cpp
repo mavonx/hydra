@@ -14,15 +14,14 @@ using namespace ftxui;
 namespace hydra {
     void render(
         std::string_view csv_path,
-        std::pair<double, std::string_view> file_size,
+        FileSize file_size,
         std::size_t total_rows,
         const std::vector<std::string>& headers
     ) {
         auto screen = ScreenInteractive::FullscreenAlternateScreen();
 
-        auto [size, unit] = file_size;
         std::ostringstream stream;
-        stream << std::fixed << std::setprecision(unit == "B" ? 0 : 2) << size;
+        stream << std::fixed << std::setprecision(file_size.unit == "B" ? 0 : 2) << file_size.value;
         std::string formatted_size = stream.str();
 
         const std::string file_info =
@@ -33,7 +32,7 @@ namespace hydra {
             "(" +
             formatted_size +
             " " +
-            std::string(unit) +
+            std::string(file_size.unit) +
             ")";
 
         std::vector<std::vector<std::string>> table_data;
