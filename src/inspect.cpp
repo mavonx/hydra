@@ -4,10 +4,11 @@
 #include <vector>
 #include <sstream>
 #include <array>
+
 #include "hydra/inspect.hpp"
 
 namespace hydra {
-    std::pair<double, std::string_view> get_file_size(std::string_view path) {
+    FileSize get_file_size(std::string_view path) {
         std::error_code ec;
         constexpr double base = 1024.0;
         constexpr std::array<std::string_view, 4> units{
