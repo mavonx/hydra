@@ -33,12 +33,4 @@ add_subdirectory(modules/filesystem)
 add_subdirectory(modules/reader)
 add_subdirectory(modules/renderer)
 add_subdirectory(modules/testing)
-
-file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
-
-add_executable(hydra src/main.cpp)
-target_link_libraries(hydra PRIVATE hydra_filesystem hydra_reader hydra_renderer)
-
-add_executable(hydra_tests ${TEST_SOURCES})
-target_link_libraries(hydra_tests PRIVATE GTest::gtest_main)
-gtest_discover_tests(hydra_tests)
+add_subdirectory(apps/hydra)
