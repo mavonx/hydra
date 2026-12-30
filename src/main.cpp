@@ -1,8 +1,8 @@
 #include <iostream>
 
-#include "hydra/validate.hpp"
+#include "hydra/filesystem/file_info.hpp"
+#include "hydra/reader/csv_reader.hpp"
 #include "hydra/renderer.hpp"
-#include "hydra/inspect.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
@@ -22,7 +22,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    if (!hydra::has_csv_extension(csv_path)) {
+    if (!hydra::has_extension(csv_path, ".csv")) {
         std::cerr << "Error: file must be a .csv file\n";
         return 1;
     }
