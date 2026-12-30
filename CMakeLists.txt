@@ -29,6 +29,9 @@ function(hydra_enable_warnings target)
 endfunction()
 
 add_subdirectory(modules/core)
+add_subdirectory(modules/filesystem)
+add_subdirectory(modules/reader)
+add_subdirectory(modules/testing)
 
 file(GLOB_RECURSE LEGACY_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
@@ -40,7 +43,7 @@ target_link_libraries(hydra_legacy PUBLIC hydra_core PRIVATE ftxui::ftxui)
 hydra_enable_warnings(hydra_legacy)
 
 add_executable(hydra src/main.cpp)
-target_link_libraries(hydra PRIVATE hydra_legacy)
+target_link_libraries(hydra PRIVATE hydra_legacy hydra_filesystem hydra_reader)
 
 add_executable(hydra_tests ${TEST_SOURCES})
 target_link_libraries(hydra_tests PRIVATE hydra_legacy GTest::gtest_main)
