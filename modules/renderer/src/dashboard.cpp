@@ -7,7 +7,7 @@
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/dom/table.hpp>
 
-#include "hydra/renderer.hpp"
+#include "hydra/renderer/dashboard.hpp"
 
 using namespace ftxui;
 

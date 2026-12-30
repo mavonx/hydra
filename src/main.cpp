@@ -2,7 +2,7 @@
 
 #include "hydra/filesystem/file_info.hpp"
 #include "hydra/reader/csv_reader.hpp"
-#include "hydra/renderer.hpp"
+#include "hydra/renderer/dashboard.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
