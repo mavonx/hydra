@@ -18,7 +18,7 @@ namespace hydra {
     bool is_directory(std::string_view path) {
         const std::filesystem::path dir_path{std::string(path)};
         std::error_code ec;
-        return std::filesystem::is_directory(dir_path, ec) && !ec;
+        return std::filesystem::is_directory(dir_path, ec);
     }
 
     bool has_extension(std::string_view path, std::string_view extension) {
@@ -40,7 +40,7 @@ namespace hydra {
         const std::filesystem::path file_path{std::string(path)};
 
         std::error_code ec;
-        if (!std::filesystem::is_regular_file(file_path, ec) || ec)
+        if (!std::filesystem::is_regular_file(file_path, ec))
             return false;
 
         std::ifstream probe(file_path);
