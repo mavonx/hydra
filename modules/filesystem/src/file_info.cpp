@@ -54,7 +54,7 @@ namespace hydra {
 
         const auto bytes = std::filesystem::file_size(std::filesystem::path{std::string(path)}, ec);
         if(ec)
-            return {0.00, units[0]};
+            return {};
 
         double size = static_cast<double>(bytes);
         std::size_t unit_index = 0;
