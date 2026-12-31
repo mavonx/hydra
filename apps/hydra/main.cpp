@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "hydra/core/summary.hpp"
 #include "hydra/filesystem/file_info.hpp"
 #include "hydra/reader/csv_reader.hpp"
 #include "hydra/renderer/dashboard.hpp"
@@ -32,12 +33,14 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    hydra::render(
-        csv_path,
+    const hydra::Summary summary{
+        std::string(csv_path),
         hydra::get_file_size(csv_path),
         hydra::count_csv_rows(csv_path),
         hydra::get_csv_headers(csv_path)
-    );
+    };
+
+    hydra::render(summary);
 
     return 0;
 }

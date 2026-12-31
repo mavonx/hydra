@@ -12,34 +12,29 @@
 using namespace ftxui;
 
 namespace hydra {
-    void render(
-        std::string_view csv_path,
-        FileSize file_size,
-        std::size_t total_rows,
-        const std::vector<std::string>& headers
-    ) {
+    void render(const Summary& summary) {
         auto screen = ScreenInteractive::FullscreenAlternateScreen();
 
         std::ostringstream stream;
-        stream << std::fixed << std::setprecision(file_size.unit == "B" ? 0 : 2) << file_size.value;
+        stream << std::fixed << std::setprecision(summary.file_size.unit == "B" ? 0 : 2) << summary.file_size.value;
         std::string formatted_size = stream.str();
 
         const std::string file_info =
-            std::string(csv_path) +
+            summary.path +
             " - " +
-            std::to_string(total_rows) +
+            std::to_string(summary.rows) +
             " rows " +
             "(" +
             formatted_size +
             " " +
-            std::string(file_size.unit) +
+            std::string(summary.file_size.unit) +
             ")";
 
         std::vector<std::vector<std::string>> table_data;
         table_data.push_back({" # ", "Column"});
 
-        for (size_t i = 0; i < headers.size(); ++i) {
-            table_data.push_back({" " + std::to_string(i + 1) + " ", headers[i]});
+        for (size_t i = 0; i < summary.headers.size(); ++i) {
+            table_data.push_back({" " + std::to_string(i + 1) + " ", summary.headers[i]});
         }
 
         auto table = Table(table_data);
