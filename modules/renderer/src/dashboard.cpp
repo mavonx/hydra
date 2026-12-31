@@ -48,12 +48,12 @@ namespace hydra {
         auto renderer = Renderer([&] {
             auto top = hbox({
                 text(file_info),
-                filler()
+                filler(),
             });
 
             auto bottom = hbox({
                 filler(),
-                text("Press 'Esc' to exit")
+                text("Press 'Esc' to exit"),
             });
 
             return vbox({
@@ -61,15 +61,15 @@ namespace hydra {
                 separatorEmpty(),
                 hbox({
                     table_element,
-                    filler()
+                    filler(),
                 }),
                 filler(),
-                bottom
+                bottom,
             });
         });
 
-        auto component = CatchEvent(renderer, [&] (Event event) {
-            if(event == Event::Escape) {
+        auto component = CatchEvent(renderer, [&](const Event& event) {
+            if (event == Event::Escape) {
                 screen.Exit();
                 return true;
             }

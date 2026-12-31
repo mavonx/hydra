@@ -8,15 +8,15 @@
 namespace hydra {
     std::size_t count_csv_rows(std::string_view path) {
         std::ifstream file(std::string{path}, std::ios::binary);
-        if(!file.is_open())
+        if (!file.is_open())
             return 0;
 
         std::string line;
-        if(!std::getline(file, line))
+        if (!std::getline(file, line))
             return 0;
 
         std::size_t rows = 0;
-        while(std::getline(file, line))
+        while (std::getline(file, line))
             rows++;
 
         return rows;
@@ -24,19 +24,19 @@ namespace hydra {
 
     std::vector<std::string> get_csv_headers(std::string_view path) {
         std::ifstream file(std::string{path}, std::ios::binary);
-        if(!file.is_open()) {
+        if (!file.is_open()) {
             return {};
         }
 
         std::string line;
-        if(!std::getline(file, line)) {
+        if (!std::getline(file, line)) {
             return {};
         }
 
         std::stringstream ss(line);
         std::string column;
         std::vector<std::string> headers;
-        while(std::getline(ss, column, ',')) {
+        while (std::getline(ss, column, ',')) {
             headers.push_back(column);
         }
 

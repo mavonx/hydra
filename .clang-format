@@ -1,0 +1,16 @@
+BasedOnStyle: LLVM
+Standard: c++20
+
+IndentWidth: 4
+AccessModifierOffset: -4
+NamespaceIndentation: All
+FixNamespaceComments: false
+
+ColumnLimit: 0
+
+PointerAlignment: Left
+AlignAfterOpenBracket: BlockIndent
+AllowShortFunctionsOnASingleLine: Empty
+SpaceBeforeParens: ControlStatements
+
+SortIncludes: Never

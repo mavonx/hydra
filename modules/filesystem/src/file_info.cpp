@@ -30,7 +30,7 @@ namespace hydra {
             tail.begin(),
             tail.end(),
             extension.begin(),
-            [] (char lhs, char rhs) {
+            [](char lhs, char rhs) {
                 return std::tolower(static_cast<unsigned char>(lhs)) == std::tolower(static_cast<unsigned char>(rhs));
             }
         );
@@ -53,7 +53,7 @@ namespace hydra {
         constexpr std::array<std::string_view, 4> units{"B", "KB", "MB", "GB"};
 
         const auto bytes = std::filesystem::file_size(std::filesystem::path{std::string(path)}, ec);
-        if(ec)
+        if (ec)
             return {};
 
         double size = static_cast<double>(bytes);
