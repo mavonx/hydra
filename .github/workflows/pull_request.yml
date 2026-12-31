@@ -1,0 +1,110 @@
+name: Pull Request Format
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: pr-format-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: PR title and description
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Check title and description
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          MARKER = "<!-- pr-format -->"
+          TYPES = "feat|fix|refactor|perf|style|test|docs|build|ops|chore"
+
+          title = os.environ["PR_TITLE"]
+          body = os.environ["PR_BODY"].replace("\r\n", "\n")
+          body = re.sub(r"<!--.*?(-->|\Z)", "", body, flags=re.DOTALL)
+
+
+          def read_sections(text):
+              """Accepts 'Problem', 'Problem:', '### Problem' and '**Problem:**'."""
+              sections = {}
+              current = None
+              for line in text.split("\n"):
+                  heading = re.fullmatch(r"[#*\s]*(problem|solution)[*\s]*(?::[*\s]*(.*))?", line, re.I)
+                  if heading:
+                      current = heading[1].lower()
+                      sections[current] = heading[2] or ""
+                  elif re.match(r"\s*closes\b", line, re.I):
+                      current = None
+                  elif current:
+                      sections[current] += line
+              return sections
+
+
+          errors = []
+          if not re.fullmatch(rf"({TYPES})(\([a-z0-9-]+\))?: [a-z].+", title):
+              errors.append(
+                  "**Title:** use `type(scope): message` or `type: message`, with the message starting "
+                  "in lowercase. For example: `refactor(filesystem): remove redundant error checks`. "
+                  f"Allowed types: {', '.join(f'`{t}`' for t in TYPES.split('|'))}."
+              )
+
+          sections = read_sections(body)
+          for name in ("Problem", "Solution"):
+              if not sections.get(name.lower(), "").strip():
+                  errors.append(f"**Description:** add a `### {name}` section and fill it in.")
+
+          if not re.search(r"\bcloses:?\s+#\d+", body, re.I):
+              errors.append("**Description:** link the issue at the end. For example: `Closes #12`.")
+
+          if errors:
+              message = (
+                  "Thanks for your contribution to hydra! Please edit this pull request to fix the following:\n\n"
+                  + "\n".join(f"- {error}" for error in errors)
+                  + "\n\nThis check runs again automatically after you edit."
+              )
+          else:
+              message = "The pull request title and description follow the format. Thank you!"
+
+
+          def gh(*args, **kwargs):
+              return subprocess.run(["gh", "api", *args], check=True, capture_output=True, text=True, **kwargs).stdout
+
+
+          issues = f"repos/{os.environ['REPO']}/issues"
+          comments = f"{issues}/{os.environ['PR_NUMBER']}/comments"
+          try:
+              found = gh(
+                  "--paginate",
+                  comments,
+                  "--jq",
+                  f'.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("{MARKER}"))) | .id',
+              ).split()
+              payload = json.dumps({"body": f"{MARKER}\n{message}"})
+              if found:
+                  gh("-X", "PATCH", f"{issues}/comments/{found[0]}", "--input", "-", input=payload)
+              elif errors:
+                  gh(comments, "--input", "-", input=payload)
+          except subprocess.CalledProcessError as error:
+              print(f"::warning::Could not update the comment: {error.stderr.strip()}")
+
+          for error in errors:
+              print(f"::error::{error}")
+          sys.exit(1 if errors else 0)
