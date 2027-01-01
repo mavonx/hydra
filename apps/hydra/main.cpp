@@ -24,7 +24,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (!hydra::has_extension(csv_path, ".csv")) {
-        std::cerr << "Error: file must be a .csv file\n";
+        std::cerr << "Error: file must be a .csv file: " << csv_path << "\n";
         return 1;
     }
 
