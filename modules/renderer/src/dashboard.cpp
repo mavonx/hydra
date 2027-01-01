@@ -23,7 +23,7 @@ namespace hydra {
             summary.path +
             " - " +
             std::to_string(summary.rows) +
-            " rows " +
+            (summary.rows == 1 ? " row " : " rows ") +
             "(" +
             formatted_size +
             " " +
