@@ -37,7 +37,7 @@ Look for issues labeled `good first issue` for a good place to start. If you'd l
 2. Clone your fork locally using `git clone https://github.com/YOUR_USERNAME/hydra.git`.
 3. Configure the build using `cmake -B build`.
 4. Build the project using `cmake --build build`.
-5. Run the test suite using `ctest --output-on-failure` to confirm your setup works.
+5. Run the test suite using `ctest --test-dir build --output-on-failure` to confirm your setup works.
 
 ## Submitting a Pull Request
 
