@@ -53,7 +53,7 @@ namespace hydra {
 
             auto bottom = hbox({
                 filler(),
-                text("Press 'Esc' to exit"),
+                text("Press 'Esc' or 'q' to exit"),
             });
 
             return vbox({
@@ -69,7 +69,7 @@ namespace hydra {
         });
 
         auto component = CatchEvent(renderer, [&](const Event& event) {
-            if (event == Event::Escape) {
+            if (event == Event::Escape || event == Event::Character('q')) {
                 screen.Exit();
                 return true;
             }
