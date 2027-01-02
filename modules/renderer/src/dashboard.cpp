@@ -1,4 +1,5 @@
 #include <ftxui/ftxui.hpp>
+#include <cstddef>
 #include <iomanip>
 #include <sstream>
 #include <string>
@@ -11,6 +12,16 @@
 
 using namespace ftxui;
 
+namespace {
+    std::string format_count(std::size_t count) {
+        auto digits = std::to_string(count);
+        for (auto pos = digits.size(); pos > 3; pos -= 3) {
+            digits.insert(pos - 3, 1, ',');
+        }
+        return digits;
+    }
+}
+
 namespace hydra {
     void render(const Summary& summary) {
         auto screen = ScreenInteractive::FullscreenAlternateScreen();
@@ -22,7 +33,7 @@ namespace hydra {
         const std::string file_info =
             summary.path +
             " - " +
-            std::to_string(summary.rows) +
+            format_count(summary.rows) +
             " rows " +
             "(" +
             formatted_size +
